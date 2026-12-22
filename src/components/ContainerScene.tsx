@@ -176,7 +176,7 @@ function TestChamberEnvironment(){
   {[-24,-18,-12,-6,0,6,12,18,24].map(x=><mesh key={'floor-seam-'+x} position={[x,0,-.018]}><boxGeometry args={[.025,43.1,.012]}/><meshStandardMaterial color={trim}/></mesh>)}
   <mesh position={[0,21.38,6.85]}><boxGeometry args={[45,.12,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
   <mesh position={[-25.55,0,6.85]}><boxGeometry args={[.12,36,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
-  <mesh position={[25.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={orange} emissive={orange} emissiveIntensity={light ? .08 : .18}/></mesh>
+  <mesh position={[25.55,0,6.85]}><boxGeometry args={[.12,36,.16]}/><meshStandardMaterial color={orange} emissive={orange} emissiveIntensity={light ? .08 : .18}/></mesh>
   {[-10,0,10].map(x=><mesh key={'ceiling-light-'+x} position={[x,0,7.48]}><boxGeometry args={[4.8,.28,.05]}/><meshStandardMaterial color={light?'#ffffff':'#a7c1c4'} emissive={light?'#dfeeed':'#63818a'} emissiveIntensity={light ? .18 : .35}/></mesh>)}
  </group>
 }
