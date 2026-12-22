@@ -4,6 +4,7 @@ import App from './App'
 import './index.css'
 import './beta.css'
 import './portal2-aperture.css'
+import './aperture-interface.css'
 
 class AppErrorBoundary extends React.Component<React.PropsWithChildren, {error: Error | null}> {
   state = { error: null as Error | null }
