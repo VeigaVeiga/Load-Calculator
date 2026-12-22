@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import './light-industrial-cad.css'
+import './industrial-precision.css'
 import { setCurrentAppTheme } from './theme'
 import OpenSourceAcknowledgements from './OpenSourceAcknowledgements'
 import ContainerScene, { type View } from './components/ContainerScene'
@@ -257,8 +258,10 @@ function App() {
       : (navigator.languages?.length ? navigator.languages : [navigator.language])
     return browserLanguages.some((value) => value.toLowerCase().startsWith('zh')) ? 'zh' : 'en'
   })
-  // Light mode is temporarily disabled until its visual issues are resolved.
-  const [theme] = useState<'dark' | 'light'>('dark')
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark'
+    return window.localStorage.getItem('rail-loadforge-theme') === 'light' ? 'light' : 'dark'
+  })
   const [showAcknowledgements, setShowAcknowledgements] = useState(false)
   const [showCargoCatalog, setShowCargoCatalog] = useState(false)
   const [kfcCopy, setKfcCopy] = useState('正在获取文案…')
@@ -1263,6 +1266,23 @@ function App() {
               </option>
             </select>
           </label>
+
+          <button
+            type="button"
+            className="theme-switch"
+            aria-label={lang === 'zh' ? '切换界面主题' : 'Switch interface theme'}
+            title={lang === 'zh' ? '切换深色 / 浅色主题' : 'Switch dark / light theme'}
+            onClick={() => {
+              const nextTheme = theme === 'dark' ? 'light' : 'dark'
+              setTheme(nextTheme)
+              window.localStorage.setItem('rail-loadforge-theme', nextTheme)
+            }}
+          >
+            <span aria-hidden="true">{theme === 'dark' ? '☼' : '◐'}</span>
+            {theme === 'dark'
+              ? (lang === 'zh' ? '浅色' : 'Light')
+              : (lang === 'zh' ? '深色' : 'Dark')}
+          </button>
 
           <label>
             {lang === 'zh'
