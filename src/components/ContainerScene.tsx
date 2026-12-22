@@ -153,27 +153,27 @@ function stagePosition(type: SecuringMaterialType, materials: SecuringItem[], co
 function TestChamberEnvironment(){
  const light=isLightIndustrialTheme()
  const wall=light?'#e7ece9':'#293437',wallAlt=light?'#d5dcda':'#202a2d',trim=light?'#aeb9b7':'#536164',floor=light?'#b9c3c1':'#171f21',blue=light?'#4d9fc4':'#377d9c',orange=light?'#d98248':'#b66a3e'
- const panels=Array.from({length:12},(_,i)=>i)
+ const panels=Array.from({length:20},(_,i)=>i)
  return <group>
-  <mesh position={[0,0,-.22]} receiveShadow><boxGeometry args={[32,20,.38]}/><meshStandardMaterial color={floor} roughness={.92}/></mesh>
-  <mesh position={[0,9.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wall} roughness={.84}/></mesh>
-  <mesh position={[-15.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
-  <mesh position={[15.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wall} roughness={.86}/></mesh>
-  <mesh position={[0,-9.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
+  <mesh position={[0,0,-.22]} receiveShadow><boxGeometry args={[52,44,.38]}/><meshStandardMaterial color={floor} roughness={.92}/></mesh>
+  <mesh position={[0,21.7,3.7]}><boxGeometry args={[52,.24,7.8]}/><meshStandardMaterial color={wall} roughness={.84}/></mesh>
+  <mesh position={[-25.9,0,3.7]}><boxGeometry args={[.24,43.4,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
+  <mesh position={[25.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wall} roughness={.86}/></mesh>
+  <mesh position={[0,-21.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
   {panels.map(i=><group key={'rear-panel-'+i}>
-   <mesh position={[-14.5+i*2.63,9.55,3.7]}><boxGeometry args={[2.48,.08,7.35]}/><meshStandardMaterial color={i%2?wallAlt:wall} roughness={.82}/></mesh>
-   <mesh position={[-14.5+i*2.63,9.48,.12]}><boxGeometry args={[2.48,.045,.12]}/><meshStandardMaterial color={trim}/></mesh>
-   <mesh position={[-14.5+i*2.63,9.48,7.22]}><boxGeometry args={[2.48,.045,.08]}/><meshStandardMaterial color={trim}/></mesh>
+   <mesh position={[-24.5+i*2.58,21.55,3.7]}><boxGeometry args={[2.48,.08,7.35]}/><meshStandardMaterial color={i%2?wallAlt:wall} roughness={.82}/></mesh>
+   <mesh position={[-24.5+i*2.58,21.48,.12]}><boxGeometry args={[2.48,.045,.12]}/><meshStandardMaterial color={trim}/></mesh>
+   <mesh position={[-24.5+i*2.58,21.48,7.22]}><boxGeometry args={[2.48,.045,.08]}/><meshStandardMaterial color={trim}/></mesh>
   </group>)}
-  {panels.slice(0,7).map(i=><group key={'side-panel-'+i}>
-   <mesh position={[-15.72,-8.2+i*2.55,3.7]}><boxGeometry args={[.08,2.4,7.3]}/><meshStandardMaterial color={i%2?wall:wallAlt} roughness={.82}/></mesh>
-   <mesh position={[-15.65,-8.2+i*2.55,7.28]}><boxGeometry args={[.12,2.4,.07]}/><meshStandardMaterial color={trim}/></mesh>
+  {panels.slice(0,16).map(i=><group key={'side-panel-'+i}>
+   <mesh position={[-25.72,-20.2+i*2.55,3.7]}><boxGeometry args={[.08,2.4,7.3]}/><meshStandardMaterial color={i%2?wall:wallAlt} roughness={.82}/></mesh>
+   <mesh position={[-25.65,-20.2+i*2.55,7.28]}><boxGeometry args={[.12,2.4,.07]}/><meshStandardMaterial color={trim}/></mesh>
   </group>)}
-  {[-12,-8,-4,0,4,8,12].map(x=><mesh key={'floor-seam-'+x} position={[x,0,-.018]}><boxGeometry args={[.025,19.1,.012]}/><meshStandardMaterial color={trim}/></mesh>)}
-  <mesh position={[0,9.38,6.85]}><boxGeometry args={[27,.12,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
-  <mesh position={[-15.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
-  <mesh position={[15.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={orange} emissive={orange} emissiveIntensity={light ? .08 : .18}/></mesh>
-  {[-10,0,10].map(x=><mesh key={'ceiling-light-'+x} position={[x,2,7.48]}><boxGeometry args={[4.8,.28,.05]}/><meshStandardMaterial color={light?'#ffffff':'#a7c1c4'} emissive={light?'#dfeeed':'#63818a'} emissiveIntensity={light ? .18 : .35}/></mesh>)}
+  {[-24,-18,-12,-6,0,6,12,18,24].map(x=><mesh key={'floor-seam-'+x} position={[x,0,-.018]}><boxGeometry args={[.025,43.1,.012]}/><meshStandardMaterial color={trim}/></mesh>)}
+  <mesh position={[0,21.38,6.85]}><boxGeometry args={[45,.12,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
+  <mesh position={[-25.55,0,6.85]}><boxGeometry args={[.12,36,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
+  <mesh position={[25.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={orange} emissive={orange} emissiveIntensity={light ? .08 : .18}/></mesh>
+  {[-10,0,10].map(x=><mesh key={'ceiling-light-'+x} position={[x,0,7.48]}><boxGeometry args={[4.8,.28,.05]}/><meshStandardMaterial color={light?'#ffffff':'#a7c1c4'} emissive={light?'#dfeeed':'#63818a'} emissiveIntensity={light ? .18 : .35}/></mesh>)}
  </group>
 }
 
