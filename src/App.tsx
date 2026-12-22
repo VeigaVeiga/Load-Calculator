@@ -2183,6 +2183,39 @@ function App() {
           </div>
         </aside>
       </main>
+
+      <section className="aperture-data-deck" aria-label={lang === 'zh' ? '实验数据总览' : 'Facility telemetry'}>
+        <div className="deck-heading">
+          <span className="deck-led" />
+          <span>{lang === 'zh' ? '实验数据总线' : 'FACILITY TELEMETRY'}</span>
+          <small>LF—01 / LIVE</small>
+        </div>
+        <div className="deck-metric">
+          <span>{lang === 'zh' ? '货物总件数' : 'CARGO UNITS'}</span>
+          <strong>{totals.q.toLocaleString()}</strong>
+          <small>{lang === 'zh' ? '已配置货物' : 'CONFIGURED'}</small>
+        </div>
+        <div className="deck-metric">
+          <span>{lang === 'zh' ? '总体积' : 'TOTAL VOLUME'}</span>
+          <strong>{totals.v.toFixed(2)} <i>m³</i></strong>
+          <small>{lang === 'zh' ? '输入货物体积' : 'INPUT VOLUME'}</small>
+        </div>
+        <div className="deck-metric">
+          <span>{lang === 'zh' ? '已装载' : 'PLACED UNITS'}</span>
+          <strong>{placed.length.toLocaleString()} <i>/ {totals.q.toLocaleString()}</i></strong>
+          <small>{lang === 'zh' ? '当前测试舱' : 'TEST CHAMBER'}</small>
+        </div>
+        <div className="deck-metric">
+          <span>{lang === 'zh' ? '已装载重量' : 'LOADED MASS'}</span>
+          <strong>{analysis.total.toLocaleString(undefined, { maximumFractionDigits: 0 })} <i>kg</i></strong>
+          <small>{lang === 'zh' ? '舱内货物合计' : 'IN CHAMBER'}</small>
+        </div>
+        <div className="deck-metric deck-status">
+          <span>{lang === 'zh' ? '系统状态' : 'SYSTEM STATUS'}</span>
+          <strong><b />{placementWarnings.length ? (lang === 'zh' ? '需检查' : 'REVIEW') : (lang === 'zh' ? '运行正常' : 'NOMINAL')}</strong>
+          <small>{lang === 'zh' ? '仅供装载规划参考' : 'PLANNING REFERENCE'}</small>
+        </div>
+      </section>
     </div>
   )
 }
