@@ -148,55 +148,33 @@ function stageFootprint(type: SecuringMaterialType, container: Container): [numb
 function stagePosition(type: SecuringMaterialType, materials: SecuringItem[], container: Container){const stageMinY=container.width+MATERIAL_STAGE_GAP,stageMaxY=stageMinY+MATERIAL_STAGE_DEPTH,centerX=container.length/2,centerY=stageMinY+MATERIAL_STAGE_DEPTH/2,[fw,fd]=stageFootprint(type,container),candidates:Array<[number,number]>=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1],[-2,0],[2,0],[0,-2],[0,2],[-2,-1],[2,-1],[-2,1],[2,1]],stepX=Math.max(700,fw+180),stepY=Math.max(650,Math.min(1200,fd+180));const intersects=(cx:number,cy:number)=>materials.some(m=>{const[mw,md]=stageFootprint(m.type,container),mcx=m.x+m.length/2,mcy=m.type==='lashingBelt'?m.y+2:m.y+m.width/2;return Math.abs(cx-mcx)<(fw+mw)/2&&Math.abs(cy-mcy)<(fd+md)/2});for(const[gx,gy]of candidates){const cx=centerX+gx*stepX,cy=centerY+gy*stepY;if(cx-fw/2<0||cx+fw/2>container.length||cy-fd/2<stageMinY||cy+fd/2>stageMaxY)continue;if(!intersects(cx,cy))return{x:Math.max(0,cx-fw/2),y:Math.max(0,cy-(type==='lashingBelt'?2:fw/2)),z:0}}return{x:Math.max(0,centerX-fw/2),y:stageMinY+100,z:0}}
 
 
-/** Lightweight procedural skybox for the Light Industrial CAD theme. */
-function ProceduralSky() {
-  const texture = useMemo(() => {
-    const canvas = document.createElement('canvas')
-    canvas.width = 3072
-    canvas.height = 1536
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return null
-    const sky = ctx.createLinearGradient(0, 0, 0, canvas.height)
-    sky.addColorStop(0, '#4f9ddd')
-    sky.addColorStop(.34, '#83c1ee')
-    sky.addColorStop(.62, '#c3e3fa')
-    sky.addColorStop(1, '#eaf5fc')
-    ctx.fillStyle = sky
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    // Soft, painterly cloud clusters; deterministic placement avoids rerender flicker.
-    let seed = 20261019
-    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 }
-    for (let cluster = 0; cluster < 42; cluster++) {
-      const cx = rand() * canvas.width
-      const cy = canvas.height * (.32 + rand() * .46)
-      const scale = 34 + rand() * 86
-      const puffs = 10 + Math.floor(rand() * 13)
-      for (let puff = 0; puff < puffs; puff++) {
-        const x = cx + (rand() - .5) * scale * 3.1
-        const y = cy + (rand() - .5) * scale * .8
-        const radius = scale * (.42 + rand() * .78)
-        const g = ctx.createRadialGradient(x, y, radius * .08, x, y, radius)
-        g.addColorStop(0, 'rgba(255,255,255,.62)')
-        g.addColorStop(.38, 'rgba(255,255,255,.42)')
-        g.addColorStop(.76, 'rgba(255,255,255,.14)')
-        g.addColorStop(1, 'rgba(255,255,255,0)')
-        ctx.fillStyle = g
-        ctx.beginPath()
-        ctx.ellipse(x, y, radius * 1.7, radius * .68, (rand() - .5) * .18, 0, Math.PI * 2)
-        ctx.fill()
-      }
-    }
-    const tex = new THREE.CanvasTexture(canvas)
-    tex.colorSpace = THREE.SRGBColorSpace
-    tex.needsUpdate = true
-    return tex
-  }, [])
-  useEffect(() => () => texture?.dispose(), [texture])
-  if (!texture) return null
-  return <mesh renderOrder={-1000} frustumCulled={false}>
-    <sphereGeometry args={[85, 48, 32]} />
-    <meshBasicMaterial map={texture} side={THREE.BackSide} depthWrite={false} fog={false} toneMapped={false} />
-  </mesh>
+
+
+function TestChamberEnvironment(){
+ const light=isLightIndustrialTheme()
+ const wall=light?'#e7ece9':'#293437',wallAlt=light?'#d5dcda':'#202a2d',trim=light?'#aeb9b7':'#536164',floor=light?'#b9c3c1':'#171f21',blue=light?'#4d9fc4':'#377d9c',orange=light?'#d98248':'#b66a3e'
+ const panels=Array.from({length:12},(_,i)=>i)
+ return <group>
+  <mesh position={[0,0,-.22]} receiveShadow><boxGeometry args={[32,20,.38]}/><meshStandardMaterial color={floor} roughness={.92}/></mesh>
+  <mesh position={[0,9.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wall} roughness={.84}/></mesh>
+  <mesh position={[-15.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
+  <mesh position={[15.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wall} roughness={.86}/></mesh>
+  <mesh position={[0,-9.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
+  {panels.map(i=><group key={'rear-panel-'+i}>
+   <mesh position={[-14.5+i*2.63,9.55,3.7]}><boxGeometry args={[2.48,.08,7.35]}/><meshStandardMaterial color={i%2?wallAlt:wall} roughness={.82}/></mesh>
+   <mesh position={[-14.5+i*2.63,9.48,.12]}><boxGeometry args={[2.48,.045,.12]}/><meshStandardMaterial color={trim}/></mesh>
+   <mesh position={[-14.5+i*2.63,9.48,7.22]}><boxGeometry args={[2.48,.045,.08]}/><meshStandardMaterial color={trim}/></mesh>
+  </group>)}
+  {panels.slice(0,7).map(i=><group key={'side-panel-'+i}>
+   <mesh position={[-15.72,-8.2+i*2.55,3.7]}><boxGeometry args={[.08,2.4,7.3]}/><meshStandardMaterial color={i%2?wall:wallAlt} roughness={.82}/></mesh>
+   <mesh position={[-15.65,-8.2+i*2.55,7.28]}><boxGeometry args={[.12,2.4,.07]}/><meshStandardMaterial color={trim}/></mesh>
+  </group>)}
+  {[-12,-8,-4,0,4,8,12].map(x=><mesh key={'floor-seam-'+x} position={[x,0,-.018]}><boxGeometry args={[.025,19.1,.012]}/><meshStandardMaterial color={trim}/></mesh>)}
+  <mesh position={[0,9.38,6.85]}><boxGeometry args={[27,.12,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
+  <mesh position={[-15.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
+  <mesh position={[15.55,0,6.85]}><boxGeometry args={[.12,16,.16]}/><meshStandardMaterial color={orange} emissive={orange} emissiveIntensity={light ? .08 : .18}/></mesh>
+  {[-10,0,10].map(x=><mesh key={'ceiling-light-'+x} position={[x,2,7.48]}><boxGeometry args={[4.8,.28,.05]}/><meshStandardMaterial color={light?'#ffffff':'#a7c1c4'} emissive={light?'#dfeeed':'#63818a'} emissiveIntensity={light ? .18 : .35}/></mesh>)}
+ </group>
 }
 
 function SceneContent({props}:{props:Props}){
@@ -448,7 +426,7 @@ const addMaterial=(type:SecuringMaterialType)=>{if(type==='doorNet'){const exist
  const instancedCartons=useMemo(()=>items.filter(p=>p.cargoType==='carton'&&!selectedIds.includes(p.id)&&p.id!==selectedId&&!cargo.find(c=>c.id===p.cargoId)?.showName),[items,selectedIds,selectedId,cargo]),instancedIds=useMemo(()=>new Set(instancedCartons.map(p=>p.id)),[instancedCartons]),individualItems=useMemo(()=>items.filter(p=>!instancedIds.has(p.id)),[items,instancedIds])
  const visibleMaterials=useMemo(()=>view==='iso'?materials:materials.filter(m=>m.type==='doorNet'||m.y<container.width),[view,materials,container.width])
  const orthographic=view!=='iso'
- return <>{routeEdit&&<Html fullscreen><div className="lashing-route-hud">{lang==='zh'?['选择顶部起点','选择对侧底部挂钩（斜拉）','选择起点侧底部挂钩（横拉）','选择对侧顶部终点（斜拉）'][routeEdit.nodeIds.length]:'Select '+['top start','opposite-side bottom hook (diagonal)','start-side bottom hook (crosswise)','opposite-side top end (diagonal)'][routeEdit.nodeIds.length]} <button onClick={cancelLashingRoute}>{lang==='zh'?'取消':'Cancel'}</button></div></Html>}{orthographic?<OrthographicCamera makeDefault position={[0,0,10]} zoom={1}/>:<PerspectiveCamera makeDefault position={[10,8,6]} fov={42} near={.01} far={120}/>}<color attach="background" args={[isLightIndustrialTheme() ? '#83c1ee' : '#080808']}/>{isLightIndustrialTheme() && <ProceduralSky/>}<ambientLight intensity={isLightIndustrialTheme() ? 1.55 : 1.15}/><directionalLight position={[8,10,18]} intensity={isLightIndustrialTheme() ? 2.0 : 1.8}/><hemisphereLight intensity={isLightIndustrialTheme() ? .55 : .25} groundColor={isLightIndustrialTheme() ? '#c8d1d9' : '#080808'} color={isLightIndustrialTheme() ? '#ffffff' : '#d8d8d0'}/><group ref={containerStructureRef}><ContainerStructure container={container} lang={lang} showDimensions={showDimensions}/></group><ContainerFloor container={container}/>{batchSelected&&<group ref={batchOutlineRef} visible={false} raycast={()=>null}><lineSegments geometry={BATCH_CORNER_GEOMETRY} material={BATCH_CORNER_MATERIAL} renderOrder={1200} frustumCulled={false}/></group>}{batchSelected&&<group raycast={()=>null}>
+ return <>{routeEdit&&<Html fullscreen><div className="lashing-route-hud">{lang==='zh'?['选择顶部起点','选择对侧底部挂钩（斜拉）','选择起点侧底部挂钩（横拉）','选择对侧顶部终点（斜拉）'][routeEdit.nodeIds.length]:'Select '+['top start','opposite-side bottom hook (diagonal)','start-side bottom hook (crosswise)','opposite-side top end (diagonal)'][routeEdit.nodeIds.length]} <button onClick={cancelLashingRoute}>{lang==='zh'?'取消':'Cancel'}</button></div></Html>}{orthographic?<OrthographicCamera makeDefault position={[0,0,10]} zoom={1}/>:<PerspectiveCamera makeDefault position={[10,8,6]} fov={42} near={.01} far={120}/>}<color attach="background" args={[isLightIndustrialTheme() ? "#cbd2d1" : "#12191b"]}/><ambientLight intensity={isLightIndustrialTheme() ? 1.25 : .72}/><directionalLight position={[8,10,18]} intensity={isLightIndustrialTheme() ? 1.65 : 1.1}/><hemisphereLight intensity={isLightIndustrialTheme() ? .42 : .16} groundColor={isLightIndustrialTheme() ? "#899695" : "#080d0f"} color={isLightIndustrialTheme() ? "#f4f7f5" : "#9daeb0"}/><TestChamberEnvironment/><group ref={containerStructureRef}><ContainerStructure container={container} lang={lang} showDimensions={showDimensions}/></group><ContainerFloor container={container}/>{batchSelected&&<group ref={batchOutlineRef} visible={false} raycast={()=>null}><lineSegments geometry={BATCH_CORNER_GEOMETRY} material={BATCH_CORNER_MATERIAL} renderOrder={1200} frustumCulled={false}/></group>}{batchSelected&&<group raycast={()=>null}>
  <group ref={batchGuideXRef} position={[0,0,.035]}><Line points={[[-container.length*S/2,0,0],[container.length*S/2,0,0]]} color="#25d98b" lineWidth={3.2} depthTest={false} renderOrder={1100}/></group>
  <group ref={batchGuideYRef} position={[0,0,.035]}><Line points={[[0,-container.width*S/2,0],[0,container.width*S/2,0]]} color="#25d98b" lineWidth={3.2} depthTest={false} renderOrder={1100}/></group>
  <Line points={[[-100,0,.018],[100,0,.018]]} color="#ff3b30" lineWidth={2.8} depthTest={false} renderOrder={1050}/>
