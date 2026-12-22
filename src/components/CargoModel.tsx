@@ -1,9 +1,21 @@
 import { Html, useGLTF } from '@react-three/drei'
 import type { Container, PlacedCargo } from '../types'
 import { dims } from '../packing/geometry'
-import { memo, Suspense, useMemo } from 'react'
+import { Component, memo, Suspense, useMemo, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+
+class VehicleModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 const S = .001
 export const UNIT_BOX = new RoundedBoxGeometry(1, 1, 1, 1, .006)
@@ -251,9 +263,11 @@ function CargoModel({ p, container, selected, onPointerDown, onPointerUp, onPoin
       {[-.43, .43].map((x, i) => [-.43, .43].map((y, j) => <MemoBox key={`ibc-corner-${i}-${j}`} position={[x * L, y * W, 0]} size={[detail(rawL * .035, 12), detail(rawW * .035, 12), H]} color="#89969a" roughness={.4} outline opacity={ghostOpacity} />))}
       <MemoBox size={[L * .2, W * .2, detail(rawH * .035, 12)]} position={[0, 0, H * .465]} color="#354247" roughness={.42} outline opacity={ghostOpacity} />
       <mesh position={[L * .08, -W * .12, H * .48]} raycast={() => null}><cylinderGeometry args={[detail(rawW * .045, 8), detail(rawW * .045, 8), detail(rawH * .025, 8), 12]} /><meshStandardMaterial color="#48575b" roughness={.5} /></mesh>
-    </> : vehicle ? <Suspense fallback={<MemoBox size={[L * .98, W * .84, H * .72]} color={selected ? '#f2c94c' : '#9b5144'} roughness={.45} eventProps={eventProps} outline opacity={ghostOpacity} />}>
-      <VehicleCargoModel length={L} width={W} height={H} selected={selected} opacity={ghostOpacity} eventProps={eventProps} />
-    </Suspense> : machinery ? <>
+    </> : vehicle ? <VehicleModelBoundary fallback={<MemoBox size={[L * .98, W * .84, H * .72]} color={selected ? '#f2c94c' : '#9b5144'} roughness={.45} eventProps={eventProps} outline opacity={ghostOpacity} />}>
+      <Suspense fallback={<MemoBox size={[L * .98, W * .84, H * .72]} color={selected ? '#f2c94c' : '#9b5144'} roughness={.45} eventProps={eventProps} outline opacity={ghostOpacity} />}>
+        <VehicleCargoModel length={L} width={W} height={H} selected={selected} opacity={ghostOpacity} eventProps={eventProps} />
+      </Suspense>
+    </VehicleModelBoundary> : machinery ? <>
       <MemoBox size={[L * .96, W * .94, H * .72]} position={[0, 0, H * .04]} color={selected ? '#f2c94c' : '#7f8985'} roughness={.58} eventProps={eventProps} outline opacity={ghostOpacity} />
       <MemoBox size={[L * .99, W * .97, detail(rawH * .09, 24)]} position={[0, 0, -H * .42]} color="#515d59" roughness={.62} outline opacity={ghostOpacity} />
       <MemoBox size={[L * .74, W * .72, H * .14]} position={[0, 0, H * .43]} color="#5c6863" roughness={.55} outline opacity={ghostOpacity} />
