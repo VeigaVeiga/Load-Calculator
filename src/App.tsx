@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
-import './light-industrial-cad.css'
-import './industrial-precision.css'
+import './portal2-aperture.css'
 import { setCurrentAppTheme } from './theme'
 import OpenSourceAcknowledgements from './OpenSourceAcknowledgements'
 import ContainerScene, { type View } from './components/ContainerScene'
