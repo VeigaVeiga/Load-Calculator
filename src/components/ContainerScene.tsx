@@ -158,8 +158,8 @@ function TestChamberEnvironment(){
   <mesh position={[0,0,-.22]} receiveShadow><boxGeometry args={[52,44,.38]}/><meshStandardMaterial color={floor} roughness={.92}/></mesh>
   <mesh position={[0,21.7,3.7]}><boxGeometry args={[52,.24,7.8]}/><meshStandardMaterial color={wall} roughness={.84}/></mesh>
   <mesh position={[-25.9,0,3.7]}><boxGeometry args={[.24,43.4,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
-  <mesh position={[25.9,0,3.7]}><boxGeometry args={[.24,19.4,7.8]}/><meshStandardMaterial color={wall} roughness={.86}/></mesh>
-  <mesh position={[0,-21.7,3.7]}><boxGeometry args={[32,.24,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
+  <mesh position={[25.9,0,3.7]}><boxGeometry args={[.24,43.4,7.8]}/><meshStandardMaterial color={wall} roughness={.86}/></mesh>
+  <mesh position={[0,-21.7,3.7]}><boxGeometry args={[52,.24,7.8]}/><meshStandardMaterial color={wallAlt} roughness={.86}/></mesh>
   {panels.map(i=><group key={'rear-panel-'+i}>
    <mesh position={[-24.5+i*2.58,21.55,3.7]}><boxGeometry args={[2.48,.08,7.35]}/><meshStandardMaterial color={i%2?wallAlt:wall} roughness={.82}/></mesh>
    <mesh position={[-24.5+i*2.58,21.48,.12]}><boxGeometry args={[2.48,.045,.12]}/><meshStandardMaterial color={trim}/></mesh>
@@ -168,6 +168,10 @@ function TestChamberEnvironment(){
   {panels.slice(0,16).map(i=><group key={'side-panel-'+i}>
    <mesh position={[-25.72,-20.2+i*2.55,3.7]}><boxGeometry args={[.08,2.4,7.3]}/><meshStandardMaterial color={i%2?wall:wallAlt} roughness={.82}/></mesh>
    <mesh position={[-25.65,-20.2+i*2.55,7.28]}><boxGeometry args={[.12,2.4,.07]}/><meshStandardMaterial color={trim}/></mesh>
+  </group>)}
+  {panels.slice(0,16).map(i=><group key={'right-panel-'+i}>
+   <mesh position={[25.72,-20.2+i*2.55,3.7]}><boxGeometry args={[.08,2.4,7.3]}/><meshStandardMaterial color={i%2?wall:wallAlt} roughness={.82}/></mesh>
+   <mesh position={[25.65,-20.2+i*2.55,7.28]}><boxGeometry args={[.12,2.4,.07]}/><meshStandardMaterial color={trim}/></mesh>
   </group>)}
   {[-24,-18,-12,-6,0,6,12,18,24].map(x=><mesh key={'floor-seam-'+x} position={[x,0,-.018]}><boxGeometry args={[.025,43.1,.012]}/><meshStandardMaterial color={trim}/></mesh>)}
   <mesh position={[0,21.38,6.85]}><boxGeometry args={[45,.12,.16]}/><meshStandardMaterial color={blue} emissive={blue} emissiveIntensity={light ? .12 : .32}/></mesh>
