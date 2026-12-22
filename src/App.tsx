@@ -1240,10 +1240,14 @@ function App() {
           <img src="/logo.png" alt="Rail LoadForge logo" width="44" height="44" style={{ width: 44, height: 44, objectFit: 'contain', flexShrink: 0 }} />
           <div className="hero-orbit" aria-hidden="true" />
           <div className="hero-rule" aria-hidden="true" />
-          <h1>{tr.title} <span className="beta-badge">Beta</span></h1>
+          <div className="aperture-brand-copy">
+            <div className="aperture-system-line"><span className="aperture-live-dot" /> APERTURE LAB / LOAD SYSTEM <span className="aperture-unit-code">LF—01</span></div>
+            <h1>{tr.title} <span className="beta-badge">Beta</span></h1>
+          </div>
         </div>
 
         <div className="top-actions">
+          <div className="aperture-top-divider" aria-hidden="true" />
           <label>
             {tr.lang}
 
@@ -1406,8 +1410,9 @@ function App() {
 
       {showCargoCatalog && <CargoCatalogModal lang={lang} onClose={() => setShowCargoCatalog(false)} onSelect={addPresetCargo} />}
 
-      <main className="workspace">
-        <aside className="sidebar">
+      <main className="workspace aperture-workspace">
+        <aside className="sidebar aperture-panel aperture-cargo-panel">
+          <div className="aperture-panel-index"><span>01</span><i /> {lang === 'zh' ? '对象管理' : 'OBJECT MANAGEMENT'}</div>
           <div className="sidebar-head">
             <div>
               <h2>{tr.cargo}</h2>
@@ -1810,7 +1815,8 @@ function App() {
           </div>
         </aside>
 
-        <section className="viewer">
+        <section className="viewer aperture-stage">
+          <div className="aperture-stage-cap"><span>{lang === 'zh' ? '测试舱 / 实时装载模拟' : 'TEST CHAMBER / LIVE LOAD SIMULATION'}</span><span className="aperture-stage-code">CHAMBER 01 <i /> ONLINE</span></div>
           <div className="viewer-head">
             <div>
               <h2>
@@ -1986,7 +1992,8 @@ function App() {
           </div>
         </section>
 
-        <aside className="right-panel">
+        <aside className="right-panel aperture-panel aperture-inspector-panel">
+          <div className="aperture-panel-index"><span>02</span><i /> {lang === 'zh' ? '检测与控制' : 'INSPECTION & CONTROL'}</div>
           {message && (
             <div className="status-message">
               {message}
