@@ -219,3 +219,60 @@
  .app.theme-portal .bias-limits{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.app.theme-portal *{transition:none!important;animation:none!important}}
+
+
+/* Immersive composition: the chamber becomes the full workspace canvas.
+   Control stations are anchored to the sides like in-game Aperture terminals. */
+.app.theme-portal>.aperture-workspace{
+ position:relative!important;display:block!important;isolation:isolate;
+}
+.app.theme-portal .aperture-stage{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:1!important;
+}
+.app.theme-portal .aperture-cargo-panel,
+.app.theme-portal .aperture-inspector-panel{
+ position:absolute!important;top:0!important;bottom:0!important;height:100%!important;
+ z-index:8!important;width:292px!important;max-width:30vw!important;
+ background:var(--ap-panel)!important;
+ box-shadow:0 8px 26px rgba(12,22,24,.13)!important;
+}
+.app.theme-portal .aperture-cargo-panel{
+ left:0!important;right:auto!important;border-right:4px solid var(--ap-line-dark)!important;
+}
+.app.theme-portal .aperture-inspector-panel{
+ right:0!important;left:auto!important;width:316px!important;max-width:31vw!important;
+ border-left:4px solid var(--ap-line-dark)!important;
+}
+.app.theme-portal .aperture-stage-cap{
+ padding-left:310px!important;padding-right:332px!important;justify-content:space-between!important;
+}
+.app.theme-portal .viewer-head{padding-left:310px!important;padding-right:332px!important}
+.app.theme-portal .view-toolbar{
+ padding-left:306px!important;padding-right:326px!important;
+}
+.app.theme-portal .viewer-foot{padding-left:306px!important;padding-right:326px!important}
+.app.theme-portal .canvas-wrap{min-height:0!important}
+.app.theme-portal .canvas-wrap:before{inset:12px 304px!important}
+.app.theme-portal .cg-hud{right:334px!important;bottom:40px!important}
+@media(max-width:1180px){
+ .app.theme-portal .aperture-cargo-panel{width:258px!important}
+ .app.theme-portal .aperture-inspector-panel{width:278px!important}
+ .app.theme-portal .aperture-stage-cap{padding-left:272px!important;padding-right:292px!important}
+ .app.theme-portal .viewer-head{padding-left:272px!important;padding-right:292px!important}
+ .app.theme-portal .view-toolbar{padding-left:268px!important;padding-right:286px!important}
+ .app.theme-portal .viewer-foot{padding-left:268px!important;padding-right:286px!important}
+ .app.theme-portal .canvas-wrap:before{inset:10px 264px!important}
+ .app.theme-portal .cg-hud{right:294px!important}
+}
+@media(max-width:900px){
+ .app.theme-portal>.aperture-workspace{display:flex!important;position:static!important}
+ .app.theme-portal .aperture-stage{position:relative!important;inset:auto!important;width:100%!important;height:70vh!important}
+ .app.theme-portal .aperture-cargo-panel,.app.theme-portal .aperture-inspector-panel{
+  position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;
+  border:0!important;border-top:1px solid var(--ap-line-dark)!important;box-shadow:none!important
+ }
+ .app.theme-portal .aperture-stage-cap,.app.theme-portal .viewer-head,.app.theme-portal .view-toolbar,.app.theme-portal .viewer-foot{padding-left:12px!important;padding-right:12px!important}
+ .app.theme-portal .canvas-wrap:before{inset:8px!important}
+ .app.theme-portal .cg-hud{right:18px!important;bottom:18px!important}
+}
