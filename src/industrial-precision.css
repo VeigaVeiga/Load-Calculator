@@ -187,3 +187,28 @@ body:has(.app.theme-portal .theme-light){color-scheme:light}
   .app.theme-portal .workspace {padding:0 8px 8px!important;gap:8px!important}
 }
 @media(prefers-reduced-motion:reduce) {.app.theme-portal * {transition:none!important;animation:none!important}}
+
+/* Neutralize legacy offset/depth ornaments; retain only intentional component surfaces. */
+.app.theme-portal .workspace::before,
+.app.theme-portal .workspace>.sidebar::after,
+.app.theme-portal .workspace>.viewer::after,
+.app.theme-portal .workspace>.right-panel::after,
+.app.theme-portal .sidebar-head::before,
+.app.theme-portal .sidebar-head::after,
+.app.theme-portal .viewer-head::before,
+.app.theme-portal .viewer-head::after,
+.app.theme-portal .summary>div::after,
+.app.theme-portal .cargo-card::before,
+.app.theme-portal .bias-card::after,
+.app.theme-portal .scene-toolbox::before,
+.app.theme-portal .viewer-foot::before,
+.app.theme-portal [class*="scene"]::before,
+.app.theme-portal [class*="Scene"]::before,
+.app.theme-portal [class*="viewer"]::before,
+.app.theme-portal [class*="Viewer"]::before,
+.app.theme-portal [class*="analysis"]::before,
+.app.theme-portal [class*="Analysis"]::before,
+.app.theme-portal [class*="gravity"]::before,
+.app.theme-portal [class*="Gravity"]::before {content:none!important;display:none!important}
+.app.theme-portal:not(.theme-light) .cargo-card:nth-child(n) {transform:none!important}
+.app.theme-portal:not(.theme-light) .cargo-card.active {transform:none!important}
