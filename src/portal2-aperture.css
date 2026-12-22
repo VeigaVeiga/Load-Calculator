@@ -196,3 +196,106 @@
  .app.theme-portal .bias-limits{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.app.theme-portal *{transition:none!important;animation:none!important}}
+
+
+/* Refinement pass — make the 3D chamber read as a physical Aperture test bay. */
+.app.theme-portal .aperture-stage{
+  position:relative;
+  border-radius:7px!important;
+  background:var(--ap-work)!important;
+}
+.app.theme-portal .aperture-stage-cap{
+  min-height:31px;
+  padding:8px 13px;
+  background:var(--ap-panel);
+}
+.app.theme-portal .aperture-stage-cap>span:first-child{
+  display:flex;align-items:center;gap:9px;
+}
+.app.theme-portal .aperture-stage-cap>span:first-child:before{
+  content:"";display:block;width:16px;height:2px;background:var(--ap-blue);
+}
+.app.theme-portal .aperture-stage-code{
+  padding:4px 7px;border:1px solid color-mix(in srgb,var(--ap-green) 35%,transparent);
+  border-radius:3px;background:color-mix(in srgb,var(--ap-green) 7%,transparent);
+}
+.app.theme-portal .viewer-head{
+  min-height:59px;
+  background:var(--ap-panel);
+}
+.app.theme-portal .viewer-head h2{
+  font-size:13px;letter-spacing:-.025em;
+}
+.app.theme-portal .viewer-head>div:first-child>span{
+  display:block;margin-top:4px;font-size:8px;line-height:1.4;
+}
+.app.theme-portal .viewer-status{gap:6px}
+.app.theme-portal .view-badge{
+  min-height:34px;display:flex;align-items:center;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.app.theme-portal .payload-badge{
+  min-width:91px;min-height:34px;padding:5px 9px;
+}
+.app.theme-portal .canvas-wrap{
+  margin:0;
+  border-top:1px solid var(--ap-line-strong);
+  border-bottom:1px solid var(--ap-line-strong);
+  background-color:var(--ap-work);
+}
+.app.theme-portal .canvas-wrap:before{
+  content:"";position:absolute;z-index:2;inset:12px;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--ap-line-strong) 48%,transparent);
+  background:
+    linear-gradient(var(--ap-blue),var(--ap-blue)) left top/18px 1px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) left top/1px 18px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) right top/18px 1px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) right top/1px 18px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) left bottom/18px 1px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) left bottom/1px 18px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) right bottom/18px 1px no-repeat,
+    linear-gradient(var(--ap-blue),var(--ap-blue)) right bottom/1px 18px no-repeat;
+  opacity:.36;
+}
+.app.theme-portal.theme-dark .canvas-wrap:before{opacity:.48}
+.app.theme-portal .viewer-foot{
+  min-height:33px;
+  font-variant-numeric:tabular-nums;
+}
+.app.theme-portal .aperture-panel-index{
+  min-height:20px;
+  margin-bottom:11px;
+}
+.app.theme-portal .cargo-list{
+  scrollbar-width:thin;
+  scrollbar-color:var(--ap-line-strong) transparent;
+}
+.app.theme-portal .cargo-list::-webkit-scrollbar,
+.app.theme-portal .aperture-panel::-webkit-scrollbar{width:6px}
+.app.theme-portal .cargo-list::-webkit-scrollbar-thumb,
+.app.theme-portal .aperture-panel::-webkit-scrollbar-thumb{
+  border-radius:6px;background:var(--ap-line-strong);
+}
+.app.theme-portal .aperture-cargo-panel .tool-row button,
+.app.theme-portal .aperture-inspector-panel .tabs button{
+  letter-spacing:.005em;
+}
+.app.theme-portal .aperture-cargo-panel .tool-row button:first-child{
+  position:relative;
+}
+.app.theme-portal .aperture-cargo-panel .tool-row button:first-child:before{
+  content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;
+  border-radius:50%;background:rgba(255,255,255,.85);
+}
+.app.theme-portal.theme-dark .aperture-stage-cap,
+.app.theme-portal.theme-dark .viewer-head,
+.app.theme-portal.theme-dark .viewer-foot{background:var(--ap-panel)}
+@media(max-width:900px){
+  .app.theme-portal .canvas-wrap:before{inset:8px}
+}
+@media(max-width:560px){
+  .app.theme-portal .viewer-head{align-items:flex-start;gap:8px;padding:9px}
+  .app.theme-portal .viewer-status{flex-wrap:wrap;justify-content:flex-end}
+  .app.theme-portal .payload-badge{min-width:78px}
+  .app.theme-portal .canvas-wrap:before{inset:6px}
+}
