@@ -4,12 +4,12 @@
   "version": "28.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "dev": "node --disable-wasm-trap-handler ./node_modules/vite/bin/vite.js --host 0.0.0.0",
     "prebuild": "node scripts/download-passenger-car.mjs",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
+    "build": "tsc -b && node --disable-wasm-trap-handler ./node_modules/vite/bin/vite.js build",
+    "preview": "node --disable-wasm-trap-handler ./node_modules/vite/bin/vite.js preview",
     "test:packing": "node scripts/packing-regression.mjs",
-    "start": "vite --host 0.0.0.0"
+    "start": "node --disable-wasm-trap-handler ./node_modules/vite/bin/vite.js --host 0.0.0.0"
   },
   "dependencies": {
     "@react-three/drei": "10.7.8",
